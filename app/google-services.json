@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "624192343945",
+    "project_id": "shrishti-ias",
+    "storage_bucket": "shrishti-ias.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624192343945:android:a897987cf1f90294db1b58",
+        "android_client_info": {
+          "package_name": "com.shrishtiias.studentmanager"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "624192343945-d1hlukar2mgs93gee9sa6sb3ipk324fs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shrishtiias.studentmanager",
+            "certificate_hash": "1f0185a706a527c17810dbe2cead5c6e978098da"
+          }
+        },
+        {
+          "client_id": "624192343945-p5dhhnbpmmci6nnp73p57mqksk3nmjh1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGk2Y3nC8ZG9sIVHJI4jrKmRQc0JoyEOU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624192343945-p5dhhnbpmmci6nnp73p57mqksk3nmjh1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
