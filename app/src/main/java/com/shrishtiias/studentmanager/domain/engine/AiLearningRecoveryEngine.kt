@@ -19,6 +19,7 @@ object AiLearningRecoveryEngine {
      * Uses Gemini when an API key / endpoint is reachable; otherwise gracefully falls back
      * to pedagogical rules derived from measured facts.
      */
+    
     suspend fun generateRecoveryPlan(
         profile: StudentAcademicProfile,
         sectionId: String,

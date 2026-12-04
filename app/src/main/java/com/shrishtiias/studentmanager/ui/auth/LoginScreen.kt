@@ -74,6 +74,7 @@ fun LoginScreen(
             viewModel.resetState()
         }
     }
+    
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -256,6 +257,7 @@ fun LoginScreen(
     }
     }
 }
+
 
 suspend fun performGoogleSignIn(context: Context, viewModel: AuthViewModel, selectedRole: String = "") {
     val credentialManager = CredentialManager.create(context)

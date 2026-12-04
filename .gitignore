@@ -14,4 +14,12 @@
 .cxx
 .kotlin/
 *.tmp
+*.jks
+*.keystore
+keystore.properties
 local.properties
+*.pdf
+*.docx
+*.pptx
+build_presentation.py
+build_report_doc.py

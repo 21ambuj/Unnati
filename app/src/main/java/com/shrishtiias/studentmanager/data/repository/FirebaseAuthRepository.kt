@@ -399,6 +399,37 @@ class FirebaseAuthRepository @Inject constructor(
         }
     }
 
+    override suspend fun deleteAccount(): Result<Unit> {
+        val user = auth.currentUser ?: return Result.failure(IllegalStateException("Not signed in"))
+        return try {
+            val tokenResult = user.getIdToken(false).await()
+            val authTimeSeconds = (tokenResult.claims["auth_time"] as? Number)?.toLong() ?: 0L
+            val ageSeconds = (System.currentTimeMillis() / 1000L) - authTimeSeconds
+            if (authTimeSeconds > 0L && ageSeconds > 270L) {
+                return Result.failure(
+                    IllegalStateException("For security verification, please sign out and sign back in once before deleting your account.")
+                )
+            }
+            try {
+                firestore.collection("users")
+                    .document(user.uid)
+                    .collection("profile")
+                    .document("info")
+                    .delete()
+                    .await()
+            } catch (_: Exception) {}
+            user.delete().await()
+            auth.signOut()
+            Result.success(Unit)
+        } catch (e: com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException) {
+            Result.failure(
+                IllegalStateException("For security verification, please sign out and sign back in once before deleting your account.")
+            )
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     override fun logout() {
         auth.signOut()
     }

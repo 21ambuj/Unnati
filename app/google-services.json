@@ -1,10 +1,56 @@
 {
   "project_info": {
     "project_number": "624192343945",
+    "firebase_url": "https://shrishti-ias-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "shrishti-ias",
     "storage_bucket": "shrishti-ias.firebasestorage.app"
   },
   "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624192343945:android:de8c8dd6cafc59d7db1b58",
+        "android_client_info": {
+          "package_name": "com.fewstep.unnati"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "624192343945-amsh8i4kdeifjavt5hmo6oim3jrk7ejh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fewstep.unnati",
+            "certificate_hash": "1f0185a706a527c17810dbe2cead5c6e978098da"
+          }
+        },
+        {
+          "client_id": "624192343945-elv6l10570dk6g6aoo66sgchqe1jqouf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fewstep.unnati",
+            "certificate_hash": "25c8fb7e2e730f5148001e38fb6fafb15b21bd0f"
+          }
+        },
+        {
+          "client_id": "624192343945-p5dhhnbpmmci6nnp73p57mqksk3nmjh1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGk2Y3nC8ZG9sIVHJI4jrKmRQc0JoyEOU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624192343945-p5dhhnbpmmci6nnp73p57mqksk3nmjh1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
     {
       "client_info": {
         "mobilesdk_app_id": "1:624192343945:android:a897987cf1f90294db1b58",

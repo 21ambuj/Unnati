@@ -141,6 +141,7 @@ fun AppNavigation() {
                 onNavigateBack = { navController.popBackStack() }
             )
         }
+        
         composable("student_profile/{studentId}") { backStackEntry ->
             val studentId = backStackEntry.arguments?.getString("studentId") ?: ""
             com.shrishtiias.studentmanager.ui.student.StudentProfileScreen(

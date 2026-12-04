@@ -47,6 +47,8 @@ import com.shrishtiias.studentmanager.ui.notifications.NotificationHelper
 import com.shrishtiias.studentmanager.ui.notifications.NotificationsSheet
 import com.shrishtiias.studentmanager.ui.notifications.NotificationsViewModel
 import com.shrishtiias.studentmanager.ui.section.TeacherDetailDialog
+import com.shrishtiias.studentmanager.ui.settings.DeleteAccountConfirmDialog
+import com.shrishtiias.studentmanager.ui.settings.SettingsComplianceSection
 import com.shrishtiias.studentmanager.ui.settings.SettingsViewModel
 import android.Manifest
 import android.content.pm.PackageManager
@@ -87,6 +89,7 @@ fun DashboardScreen(
     val latestLiveNotification by notificationsViewModel.latestLiveNotification.collectAsState()
 
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showNotificationsSheet by remember { mutableStateOf(false) }
     var sectionToDelete by remember { mutableStateOf<Section?>(null) }
@@ -173,6 +176,17 @@ fun DashboardScreen(
                 TextButton(onClick = { showLogoutDialog = false }) {
                     Text("Cancel")
                 }
+            }
+        )
+    }
+
+    if (showDeleteAccountDialog) {
+        DeleteAccountConfirmDialog(
+            settingsViewModel = settingsViewModel,
+            onDismiss = { showDeleteAccountDialog = false },
+            onDeleted = {
+                showDeleteAccountDialog = false
+                onLogout()
             }
         )
     }
@@ -581,25 +595,32 @@ fun DashboardScreen(
                                 }
                             }
 
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.padding(start = 8.dp)
-                            ) {
-                                Text(
-                                    text = "Logout",
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onError
-                                )
+                                Surface(
+                                    shape = RoundedCornerShape(50),
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier.padding(start = 8.dp)
+                                ) {
+                                    Text(
+                                        text = "Logout",
+                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onError
+                                    )
+                                }
                             }
                         }
+
+                        SettingsComplianceSection(
+                            onRequestDeleteAccount = {
+                                showSettingsDialog = false
+                                showDeleteAccountDialog = true
+                            }
+                        )
                     }
                 }
             }
         }
-    }
 
     Box(modifier = Modifier.fillMaxSize()) {
     Scaffold(

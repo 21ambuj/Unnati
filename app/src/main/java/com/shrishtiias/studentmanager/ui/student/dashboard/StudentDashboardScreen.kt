@@ -40,6 +40,8 @@ import com.shrishtiias.studentmanager.ui.notifications.NotificationHelper
 import com.shrishtiias.studentmanager.ui.notifications.NotificationsSheet
 import com.shrishtiias.studentmanager.ui.notifications.NotificationsViewModel
 import com.shrishtiias.studentmanager.ui.section.TeacherDetailDialog
+import com.shrishtiias.studentmanager.ui.settings.DeleteAccountConfirmDialog
+import com.shrishtiias.studentmanager.ui.settings.SettingsComplianceSection
 import com.shrishtiias.studentmanager.ui.settings.SettingsViewModel
 import java.text.SimpleDateFormat
 import java.util.*
@@ -75,6 +77,7 @@ fun StudentDashboardScreen(
     var showSettingsDialog by remember { mutableStateOf(false) }
     var showNotificationsSheet by remember { mutableStateOf(false) }
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showTeacherInfoDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
@@ -150,6 +153,17 @@ fun StudentDashboardScreen(
                 TextButton(onClick = { showLogoutDialog = false }) {
                     Text("Cancel")
                 }
+            }
+        )
+    }
+
+    if (showDeleteAccountDialog) {
+        DeleteAccountConfirmDialog(
+            settingsViewModel = settingsViewModel,
+            onDismiss = { showDeleteAccountDialog = false },
+            onDeleted = {
+                showDeleteAccountDialog = false
+                onLogout()
             }
         )
     }
@@ -443,6 +457,13 @@ fun StudentDashboardScreen(
                             }
                         }
                     }
+
+                    SettingsComplianceSection(
+                        onRequestDeleteAccount = {
+                            showSettingsDialog = false
+                            showDeleteAccountDialog = true
+                        }
+                    )
                 }
             }
         }

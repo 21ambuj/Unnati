@@ -11,5 +11,6 @@ interface AuthRepository {
     suspend fun syncBatchAllocationByEmail(): Result<Pair<String, String>>
     suspend fun switchActiveBatch(sectionId: String): Result<Unit>
     suspend fun updateUserRole(role: String): Result<Unit>
+    suspend fun deleteAccount(): Result<Unit>
     fun logout()
 }
