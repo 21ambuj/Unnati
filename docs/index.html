@@ -22,7 +22,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
     }
+    .container, .hero, .card, .support-box, .nav-inner { min-width: 0; }
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -156,7 +158,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 16px;
       margin-bottom: 34px;
     }
@@ -233,6 +235,23 @@
       margin: 0 8px;
     }
     footer a:hover { text-decoration: underline; }
+    a { overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 12px 14px; gap: 8px; }
+      .nav-links { width: 100%; justify-content: flex-start; gap: 6px; }
+      .nav-links a { font-size: 0.85rem; padding: 6px 10px; }
+      .container { padding: 18px 14px 36px; }
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; border-radius: 16px; margin-bottom: 22px; }
+      .kicker { font-size: 0.7rem; letter-spacing: 0.4px; }
+      .hero p { font-size: 0.94rem; }
+      .cta-row { flex-direction: column; }
+      .cta-row .btn { width: 100%; text-align: center; }
+      .card { padding: 18px 16px; }
+      .support-box { padding: 18px 16px; }
+      .support-links { width: 100%; flex-direction: column; }
+      .support-links .btn { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
