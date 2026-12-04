@@ -3,59 +3,323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNNATI — Academic Intelligence</title>
+  <title>UNNATI — Academic Intelligence App</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      max-width: 780px;
-      margin: 48px auto;
-      padding: 0 20px 60px;
-      color: #1e293b;
-      line-height: 1.65;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --border: #e2e8f0;
+      --accent-soft: #eff6ff;
     }
-    .hero {
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: linear-gradient(135deg, #0f172a, #1d4ed8);
       color: #ffffff;
-      padding: 28px;
-      border-radius: 16px;
-      margin-bottom: 24px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .hero h1 { margin: 0 0 8px; font-size: 1.8rem; }
-    .hero p { margin: 0; opacity: 0.92; }
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--accent-soft);
+      color: var(--primary);
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 42px 34px;
+      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.16);
+      margin-bottom: 34px;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      line-height: 1.2;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 680px;
+      font-size: 1.03rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .cta-row {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .btn {
       display: inline-block;
-      margin-top: 16px;
-      padding: 10px 18px;
-      background: #ffffff;
-      color: #1e3a8a;
-      font-weight: 700;
       text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
       border-radius: 10px;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-light {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .section-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
     }
     .card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    a { color: #1d4ed8; font-weight: 600; }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .support-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .support-box h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .support-box p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .support-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 8px;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <h1>UNNATI — Academic Intelligence</h1>
-    <p>Smart Coaching &amp; Student Management Platform with AI Learning Recovery, Verified Batch Enrollment, Printable Test Papers &amp; Real-Time Doubt Mentoring.</p>
-    <a class="btn" href="privacy-policy.html">Read Privacy Policy &amp; Data Safety →</a>
-  </div>
+  <header class="topbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-badge">U</div>
+        <span class="brand-name">UNNATI</span>
+      </a>
+      <nav class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="card">
-    <h2 style="margin-top:0;">Key Links</h2>
-    <ul>
-      <li><strong>Privacy Policy URL:</strong> <a href="privacy-policy.html">https://21ambuj.github.io/Unnati/privacy-policy.html</a></li>
-      <li><strong>Support &amp; Account Deletion:</strong> <a href="mailto:ambuj20maurya@gmail.com">ambuj20maurya@gmail.com</a> (or inside app: <em>Settings &rarr; Delete Account Permanently</em>)</li>
-      <li><strong>Package ID:</strong> <code>com.fewstep.unnati</code></li>
-    </ul>
-  </div>
+  <main class="container">
+    <section class="hero">
+      <span class="kicker">Academic Intelligence Platform</span>
+      <h1>Smart Coaching, Batch Tracking &amp; AI Learning Support</h1>
+      <p>UNNATI brings administrators, teachers, and students together in one real-time Android app for batch management, attendance and marks tracking, printable test paper creation, and curriculum-focused AI doubt resolution.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="privacy-policy.html">Privacy Policy</a>
+        <a class="btn btn-outline" href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">What UNNATI Provides</h2>
+    <p class="section-sub">Dedicated workspaces designed separately for Educators and Students.</p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-icon">🏫</div>
+        <h3>For Teachers &amp; Administrators</h3>
+        <ul>
+          <li>Batch management with verified email-based student allocation and CSV roster import</li>
+          <li>Daily attendance marking and topic-weighted assessment score tracking</li>
+          <li>Structured learning recovery plans built around measurable student performance</li>
+          <li>AI-assisted test paper &amp; quiz generation with printable A4 PDF download and sharing</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🎓</div>
+        <h3>For Students</h3>
+        <ul>
+          <li>Clear attendance summary, fee status, test score breakdowns, and assigned study tasks</li>
+          <li>Seamless switching across multiple enrolled batches and class schedules</li>
+          <li>Interactive AskD doubt room with curriculum-focused AI tutor explanations</li>
+          <li>Verified faculty responses and instant alerts for classes, tests, and marks</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Security &amp; Account Controls</h3>
+        <ul>
+          <li>Authenticated access powered by Google Sign-In and Firebase Authentication</li>
+          <li>Controlled batch enrollment tied to authorized student emails</li>
+          <li>Optional on-device biometric lock and Light / Dark Mode readability</li>
+          <li>Direct in-app account deletion control inside Settings</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="support-box">
+      <div>
+        <h3>Developer Support &amp; Policies</h3>
+        <p>Developed by <strong>Ambuj Maurya</strong> &bull; Support email: <a href="mailto:ambuj20maurya@gmail.com" style="color:#1d4ed8;text-decoration:none;font-weight:600;">ambuj20maurya@gmail.com</a></p>
+      </div>
+      <div class="support-links">
+        <a class="btn btn-primary" href="privacy-policy.html">Privacy Policy</a>
+        <a class="btn btn-secondary" href="terms-and-conditions.html">Terms &amp; Conditions</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <strong>UNNATI</strong> &bull; Developed by <strong>Ambuj Maurya</strong>
+    </div>
+    <div style="margin-top:6px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="privacy-policy.html">Privacy Policy</a> &bull;
+      <a href="terms-and-conditions.html">Terms &amp; Conditions</a>
+    </div>
+  </footer>
 </body>
 </html>
